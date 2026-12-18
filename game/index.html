@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tidebound Lanterns — a card duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage">
+  <section id="title-screen" class="screen">
+    <div class="title-lanterns" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+    <h1>Tidebound<br>Lanterns</h1>
+    <p class="tagline">A card duel on a drowned pier. Spend lantern-light, chain suits, sink the Keeper.</p>
+    <div class="howto">
+      <p><b>Goal:</b> bring the Keeper from 30 life to 0 before your lanterns go out.</p>
+      <p><b>Each turn:</b> you gain light, draw a card, and play any cards you can afford.</p>
+      <p><b>Suit chain:</b> playing a card whose suit matches your last card this turn makes it strike +2 harder.</p>
+      <p><b>Keys:</b> 1–7 play a card · Space ends the turn · R restarts</p>
+    </div>
+    <button id="start-button" class="big-button">Light the lanterns</button>
+  </section>
+
+  <section id="table-screen" class="screen hidden">
+    <header id="score-bar">
+      <div class="fighter" id="keeper-panel">
+        <span class="fighter-name">🌑 The Keeper</span>
+        <span class="life" id="keeper-life">30</span>
+        <span class="shield" id="keeper-shield"></span>
+      </div>
+      <div id="turn-banner">Your turn</div>
+      <div class="fighter" id="player-panel">
+        <span class="fighter-name">🏮 You</span>
+        <span class="life" id="player-life">30</span>
+        <span class="shield" id="player-shield"></span>
+      </div>
+    </header>
+
+    <div id="keeper-hand" class="hand hand-back" aria-label="Keeper hand"></div>
+
+    <div id="arena">
+      <div id="played-zone">
+        <div id="last-played" class="played-slot">No card played yet</div>
+        <div id="chain-meter"></div>
+      </div>
+      <div id="log" aria-live="polite"></div>
+    </div>
+
+    <div id="player-hand" class="hand" aria-label="Your hand"></div>
+
+    <footer id="controls">
+      <div id="light-meter" title="Lantern light"></div>
+      <div id="deck-count"></div>
+      <button id="end-turn-button" class="big-button">End turn ⏎</button>
+    </footer>
+  </section>
+
+  <section id="end-screen" class="screen hidden">
+    <h1 id="end-title">Victory</h1>
+    <p id="end-text"></p>
+    <div id="end-stats"></div>
+    <button id="again-button" class="big-button">Play again</button>
+  </section>
+</main>
+<script type="module" src="main.js"></script>
+</body>
+</html>
